@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}App{% endblock %}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    .topbar { background:#222; color:#fff; padding:10px 16px; display:flex; justify-content:space-between; align-items:center; }
+    .menu a { color:#fff; margin-left:12px; text-decoration:none; }
+    .container { padding:16px; }
+    .flash { color: red; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><a href="/" style="color:#fff; text-decoration:none;">MyApp</a></div>
+    <div class="menu">
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+      {% if session.user_id %}
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=false) %}
+      {% if messages %}
+        <div class="flash">
+          {% for m in messages %}{{ m }}<br>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>
